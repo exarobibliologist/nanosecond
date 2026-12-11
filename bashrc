@@ -90,6 +90,7 @@ fi
 . ~/GIT/nanosecond/toplag.bash
 . ~/GIT/nanosecond/trade_tycoon.bash
 . ~/GIT/nanosecond/unlockdpkg.bash
+. ~/GIT/nanosecond/unlockdrive.bash
 . ~/GIT/nanosecond/wallchange.bash
 . ~/GIT/nanosecond/welcome.bash
 . ~/GIT/nanosecond/welcome1.bash
