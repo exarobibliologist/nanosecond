@@ -101,33 +101,10 @@ Run `ns-help` anytime for a full color-grouped cheatsheet, or `nanodoctor` to ch
 * **Terminal Aesthetics:** `ps1` (`select`, `create`, `edit`, `random`, `preview`, `lint`) with lazy dynamic `PROMPT_COMMAND` tokens (`CURRENT_STARDATE`, git branch, exit badge, command timer), `lscolors_studio` + paired palettes, `swatch`, `colorconv`
 * **Disk, Rescue & Tools:** `makeusb` (exFAT/FAT32/EXT4/NTFS, GPT/MBR, ISO SHA256 verify, `.img.zst` backup), `unlockdrive`, `drivehealth`, `spacehog`, `forcefsck`, `grimoire`, `portkill`, `quickbak`, `nanosync`, `nanodeploy`
 
-# Screenshots
-
-### Installstuff Interactive Menu
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_120412.png?raw=true)
-### Interactive Easy-To-Use Terminal Based USB Formatting and Writing
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_125708.png?raw=true)
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_130426.png?raw=true)
-### Apt-show Shows Everything!
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_120455.png?raw=true)
-### Over 5 pages of unique PS1 Terminal Themes!!
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_120746.png?raw=true)
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_120757.png?raw=true)
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_120810.png?raw=true)
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_120821.png?raw=true)
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_120829.png?raw=true)
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_120840.png?raw=true)
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_120856.png?raw=true)
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_120930.png?raw=true)
-### Easy Interactive PS1 Theme Designer! Lots of COLORS!!
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_121401.png?raw=true)
-### Password Makers
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_124542.png?raw=true)
-![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/Screenshot_20260413_124632.png?raw=true)
 ### And More Fun Stuff
-**A real-time Julian clock**
-**File Renaming** scripts
-**Backup and Restore Script** - you can also use it to mirror your Debian installation to another computer
-**...and a lot more!**
+* **A real-time Julian clock** (`juliantime` & `juliantime-stardate`)
+* **File Renaming** scripts (`renamer`)
+* **Backup and Restore Script** (`system_backup_and_restore`) — mirror your Debian installation to another computer
+* **...and a lot more!**
 
 ![](https://github.com/exarobibliologist/nanosecond/blob/master/Screenshots/buzz-off-work-in-progress.png?raw=true)
