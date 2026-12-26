@@ -1,21 +1,32 @@
-###### Debian Main Repos
-deb http://deb.debian.org/debian/ stable main contrib non-free non-free-firmware
-deb-src http://deb.debian.org/debian/ stable main contrib non-free non-free-firmware
+###### Debian Hybrid Rolling-Capable Sources (Managed by nanosecond)
+# Paired with /etc/apt/preferences.d/sourcestopper so the system stays
+# anchored to Debian Stable while allowing explicit opt-in from higher suites.
 
-deb http://deb.debian.org/debian/ stable-updates main contrib non-free non-free-firmware
-deb-src http://deb.debian.org/debian/ stable-updates main contrib non-free non-free-firmware
+# --- Debian Stable (Primary Track, Pin 900) ---
+deb https://deb.debian.org/debian/ stable main contrib non-free non-free-firmware
+deb-src https://deb.debian.org/debian/ stable main contrib non-free non-free-firmware
 
-deb http://security.debian.org/debian-security stable-security main contrib non-free
-deb-src http://security.debian.org/debian-security stable-security main contrib non-free
+deb https://deb.debian.org/debian/ stable-updates main contrib non-free non-free-firmware
+deb-src https://deb.debian.org/debian/ stable-updates main contrib non-free non-free-firmware
 
-deb http://deb.debian.org/debian/ testing main contrib non-free non-free-firmware
-deb-src http://deb.debian.org/debian/ testing main contrib non-free non-free-firmware
+deb https://security.debian.org/debian-security stable-security main contrib non-free non-free-firmware
+deb-src https://security.debian.org/debian-security stable-security main contrib non-free non-free-firmware
 
-deb http://deb.debian.org/debian/ testing-updates main contrib non-free non-free-firmware
-deb-src http://deb.debian.org/debian/ testing-updates main contrib non-free non-free-firmware
+# --- Debian Stable Backports (Safe Newer Packages Built for Stable, Pin 100) ---
+deb https://deb.debian.org/debian/ stable-backports main contrib non-free non-free-firmware
+deb-src https://deb.debian.org/debian/ stable-backports main contrib non-free non-free-firmware
 
-deb http://deb.debian.org/debian/ unstable main contrib non-free non-free-firmware
-deb-src http://deb.debian.org/debian/ unstable main contrib non-free non-free-firmware
+# --- Debian Testing (On-Demand via `apt-branch` or `-t testing`, Pin 50) ---
+deb https://deb.debian.org/debian/ testing main contrib non-free non-free-firmware
+deb-src https://deb.debian.org/debian/ testing main contrib non-free non-free-firmware
 
-deb http://deb.debian.org/debian/ experimental main contrib non-free
-deb-src http://deb.debian.org/debian/ experimental main contrib non-free
+deb https://deb.debian.org/debian/ testing-updates main contrib non-free non-free-firmware
+deb-src https://deb.debian.org/debian/ testing-updates main contrib non-free non-free-firmware
+
+# --- Debian Unstable / Sid (On-Demand via `apt-branch` or `-t unstable`, Pin 50) ---
+deb https://deb.debian.org/debian/ unstable main contrib non-free non-free-firmware
+deb-src https://deb.debian.org/debian/ unstable main contrib non-free non-free-firmware
+
+# --- Debian Experimental (Strictly Explicit Only, Pin 1) ---
+deb https://deb.debian.org/debian/ experimental main contrib non-free non-free-firmware
+deb-src https://deb.debian.org/debian/ experimental main contrib non-free non-free-firmware

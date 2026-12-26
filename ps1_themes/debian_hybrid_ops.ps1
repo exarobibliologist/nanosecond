@@ -1,0 +1,1 @@
+export PS1="\[$(bold 196)\]\$NS_CONTEXT\[$(bold 46)\]\u\[$(color 244)\]@\[$(bold 39)\]\h\[$(color 244)\]:\[$(bold 220)\]\w\[$(bold 213)\]\$NS_GIT_STATUS\[$(color 244)\]\$NS_CMD_TIME \[$(bold 51)\][\$NS_EXIT_BADGE]\[$(bold 255)\] \$ \[$(creset)\]"

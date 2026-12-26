@@ -1,1 +1,1 @@
-export PS1="\[$(reset)\]\u@\h\[$(bold FF0000)\]:\[$(reset)\]\\[$(bold 00FF00)\]\w\ >\[$(reset)\]"
+export PS1="\[$(creset)\]\u@\h\[$(bold FF0000)\]:\[$(creset)\]\\[$(bold 00FF00)\]\w\ >\[$(creset)\]"

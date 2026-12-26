@@ -1,1 +1,1 @@
-export PS1="\[$(bold 196)\]♦ [\[$(bold 255)\]\u@\h\[$(bold 196)\]]\[$(bold 238)\]-\[$(color 124)\]\w \[$(bold 196)\]♦ \[$(reset)\]"
+export PS1="\[$(bold 196)\]♦ [\[$(bold 255)\]\u@\h\[$(bold 196)\]]\[$(bold 238)\]-\[$(color 124)\]\w \[$(bold 196)\]♦ \[$(creset)\]"

@@ -1,0 +1,9 @@
+// Automatically refresh the cached upgradable package count after apt/dpkg runs
+// so nanosecond's terminal greeting loads instantaneously without invoking aptitude.
+APT::Update::Post-Invoke-Success {
+    "sh -c 'apt list --upgradable 2>/dev/null | tail -n +2 | wc -l > /var/cache/nanosecond-apt-count.tmp && mv /var/cache/nanosecond-apt-count.tmp /var/cache/nanosecond-apt-count' || true";
+};
+
+DPkg::Post-Invoke {
+    "sh -c 'apt list --upgradable 2>/dev/null | tail -n +2 | wc -l > /var/cache/nanosecond-apt-count.tmp && mv /var/cache/nanosecond-apt-count.tmp /var/cache/nanosecond-apt-count' || true";
+};

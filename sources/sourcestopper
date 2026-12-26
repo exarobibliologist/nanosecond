@@ -1,37 +1,45 @@
-Package: *
-Pin: release o=testing
-Pin-Priority: -10
+# ==============================================================================
+# nanosecond - Debian Hybrid Pinning ("sourcestopper")
+#
+# Priority tiers (Debian apt_preferences):
+#   900  -> Stable, Stable Updates, Stable Security (default upgrade target)
+#   100  -> Stable Backports (never auto-installed, auto-updates once opted in)
+#    50  -> Testing & Unstable (never auto-installed; pull explicitly with
+#            `apt-branch <pkg>` or `sudo apt install -t testing <pkg>`)
+#     1  -> Experimental (strictly explicit only, never auto-upgrades)
+#
+# Note: Only `a=` (archive/suite) is used because `o=` is always "Debian" and
+# `n=` matches release codenames (e.g., trixie/forky/sid), not suite aliases.
+# ==============================================================================
 
 Package: *
-Pin: release a=testing
-Pin-Priority: -10
+Pin: release o=Debian,a=stable
+Pin-Priority: 900
 
 Package: *
-Pin: release n=testing
-Pin-Priority: -10
-
-
-Package: *
-Pin: release o=unstable
-Pin-Priority: -10
+Pin: release o=Debian,a=stable-updates
+Pin-Priority: 900
 
 Package: *
-Pin: release a=unstable
-Pin-Priority: -10
+Pin: release o=Debian,a=stable-security
+Pin-Priority: 900
 
 Package: *
-Pin: release n=unstable
-Pin-Priority: -10
-
-
-Package: *
-Pin: release o=experimental
-Pin-Priority: -10
+Pin: release o=Debian Backports,a=stable-backports
+Pin-Priority: 100
 
 Package: *
-Pin: release a=experimental
-Pin-Priority: -10
+Pin: release o=Debian,a=testing
+Pin-Priority: 50
 
 Package: *
-Pin: release n=experimental
-Pin-Priority: -10
+Pin: release o=Debian,a=testing-updates
+Pin-Priority: 50
+
+Package: *
+Pin: release o=Debian,a=unstable
+Pin-Priority: 50
+
+Package: *
+Pin: release o=Debian,a=experimental
+Pin-Priority: 1

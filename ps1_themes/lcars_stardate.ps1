@@ -1,0 +1,1 @@
+export PS1="\[$(bold 208)\]LCARS\[$(creset)\] \[$(color 220)\][\$CURRENT_STARDATE]\[$(creset)\] \[$(bold 117)\]\u\[$(color 244)\]@\[$(bold 208)\]\h\[$(creset)\] \[$(bold 39)\]\w\[$(bold 141)\]\$NS_GIT_STATUS\[$(color 244)\]\$NS_CMD_TIME \[$(bold 208)\][\$NS_EXIT_BADGE] ∆ \[$(creset)\]"

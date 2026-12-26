@@ -1,0 +1,14 @@
+# Modern DEB822 format for Debian 12/13+ (install via `bash installbash.bash --deb822`)
+# Paired with /etc/apt/preferences.d/sourcestopper
+
+Types: deb deb-src
+URIs: https://deb.debian.org/debian
+Suites: stable stable-updates stable-backports testing testing-updates unstable experimental
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb deb-src
+URIs: https://security.debian.org/debian-security
+Suites: stable-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg

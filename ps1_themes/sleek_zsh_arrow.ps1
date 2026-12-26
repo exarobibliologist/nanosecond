@@ -1,1 +1,1 @@
-PS1="\[$(bold 51)\]\u\[$(reset)\]@\[$(color 141)\]\h\[$(reset)\] \[$(bold 39)\]\w\[$(reset)\] \[$(bold 198)\]❯\[$(reset)\] "
+PS1="\[$(bold 51)\]\u\[$(creset)\]@\[$(color 141)\]\h\[$(creset)\] \[$(bold 39)\]\w\[$(creset)\] \[$(bold 198)\]❯\[$(creset)\] "

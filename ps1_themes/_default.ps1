@@ -1,1 +1,1 @@
-export PS1="\[$(reset)\]\u@\h : \w\[$(reset)\] :"
+export PS1="\[$(creset)\]\u@\h : \w\[$(creset)\] :"

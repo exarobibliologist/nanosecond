@@ -1,116 +1,98 @@
+# ==============================================================================
+# nanosecond - Custom Debian Hybrid Shell Toolkit
+# ==============================================================================
+
 # Source global definitions
 if [ -f /etc/bash.bashrc ]; then
-        . /etc/bash.bashrc
+    # shellcheck disable=SC1091
+    . /etc/bash.bashrc
 fi
 
 # If not running interactively, don't do anything
-[ -z "$PS1" ] && return
-
-# don't put duplicate lines in the history. See bash(1) for more options
-# ... or force ignoredups and ignorespace
-HISTCONTROL=ignoredups:ignorespace
-
-# append to the history file, don't overwrite it
-shopt -s histappend
-
-# for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
-HISTFILESIZE=2000
-
-# Add timestamps to the history function
-export HISTTIMEFORMAT="%d/%m/%y %T "
-
-# Defaults Section
-LinuxVersion=$(inxi -S)
-iamme=$(whoami)
-
-# check the window size after each command and, if necessary,
-# update the values of LINES and COLUMNS.
-shopt -s checkwinsize
-
-# make less more friendly for non-text input files, see lesspipe(1)
-[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
-
-# set a fancy prompt (non-color, unless we know we "want" color)
-case "$TERM" in
-    xterm-color) color_prompt=yes;;
+case $- in
+    *i*) ;;
+    *) return ;;
 esac
 
-# uncomment for a colored prompt, if the terminal has the capability; turned
-# off by default to not distract the user: the focus in a terminal window
-# should be on the output of commands, not on the prompt
-force_color_prompt=yes
+# Dynamically resolve the nanosecond repository root (no hardcoded ~/GIT paths)
+export NANOSECOND_DIR
+NANOSECOND_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export NANOSECOND_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/nanosecond"
+mkdir -p "$NANOSECOND_CONFIG_DIR/ps1_themes" "$NANOSECOND_CONFIG_DIR/lscolors" 2>/dev/null
 
+# History settings
+HISTCONTROL=ignoredups:ignorespace
+shopt -s histappend
+HISTSIZE=5000
+HISTFILESIZE=10000
+export HISTTIMEFORMAT="%d/%m/%y %T "
+
+# Defaults
+iamme="${USER:-$(whoami)}"
+export iamme
+
+# Check window size after each command and update LINES and COLUMNS
+shopt -s checkwinsize
+
+# Make less more friendly for non-text input files
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+
+# Color prompt capability detection
+case "$TERM" in
+    xterm-color|*-256color|*-direct|alacritty|kitty|foot|wezterm|tmux*|screen*)
+        color_prompt=yes
+        ;;
+esac
+
+force_color_prompt=yes
 if [ -n "$force_color_prompt" ]; then
     if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
-	# We have color support; assume it's compliant with Ecma-48
-	# (ISO/IEC-6429). (Lack of such support is extremely rare, and such
-	# a case would tend to support setf rather than setaf.)
-	color_prompt=yes
+        color_prompt=yes
     else
-	color_prompt=
+        color_prompt=
     fi
 fi
 
-###################
-# Sourced Scripts #
-###################
-. ~/GIT/nanosecond/aliases.bash
-. ~/GIT/nanosecond/apt-search.bash
-. ~/GIT/nanosecond/catgrapple.bash
-. ~/GIT/nanosecond/colorize.bash
-. ~/GIT/nanosecond/debinstall.bash
-. ~/GIT/nanosecond/ducolor.bash
-. ~/GIT/nanosecond/encoder.bash
-. ~/GIT/nanosecond/extract.bash
-. ~/GIT/nanosecond/forcefsck.bash
-. ~/GIT/nanosecond/installstuff.bash
-. ~/GIT/nanosecond/julian.bash
-. ~/GIT/nanosecond/lamer.bash
-. ~/GIT/nanosecond/lsabcd.bash
-. ~/GIT/nanosecond/mkcd.bash
-. ~/GIT/nanosecond/makeusb.bash
-. ~/GIT/nanosecond/networkinfo.bash
-. ~/GIT/nanosecond/owned.bash
-. ~/GIT/nanosecond/passwords.bash
-. ~/GIT/nanosecond/pressanykey.bash
-. ~/GIT/nanosecond/progress-bar.bash
-. ~/GIT/nanosecond/ps1_create.bash
-. ~/GIT/nanosecond/ps1_edit.bash
-. ~/GIT/nanosecond/ps1_select.bash
-. ~/GIT/nanosecond/psa.bash
-. ~/GIT/nanosecond/rebash.bash
-. ~/GIT/nanosecond/refont.bash
-. ~/GIT/nanosecond/renamer.bash
-. ~/GIT/nanosecond/rgb2cmyk.bash
-. ~/GIT/nanosecond/slideshower.bash
-. ~/GIT/nanosecond/subhead_figlet.bash
-. ~/GIT/nanosecond/system_backup_and_restore.bash
-. ~/GIT/nanosecond/title_figlet.bash
-. ~/GIT/nanosecond/toplag.bash
-. ~/GIT/nanosecond/trade_tycoon.bash
-. ~/GIT/nanosecond/unlockdpkg.bash
-. ~/GIT/nanosecond/unlockdrive.bash
-. ~/GIT/nanosecond/wallchange.bash
-. ~/GIT/nanosecond/welcome.bash
-. ~/GIT/nanosecond/welcome1.bash
-. ~/GIT/nanosecond/welcomeontime.bash
-. ~/GIT/nanosecond/welcomeaptcount.bash
-. ~/GIT/nanosecond/zangmath.bash
+# ==============================================================================
+# Modular Auto-Loader
+#   1. lib/*.bash      -> Core helpers (colors, UI prompts, APT/USB/PS1 hooks)
+#   2. commands/*.bash -> Interactive commands and aliases
+# ==============================================================================
+for _ns_file in "$NANOSECOND_DIR"/lib/*.bash; do
+    [ -r "$_ns_file" ] && . "$_ns_file"
+done
 
-## LSandPS1 must be loaded after the other scripts, or PS1 colors will not display correctly.
-. ~/GIT/nanosecond/LSCOLORS
+for _ns_file in "$NANOSECOND_DIR"/commands/*.bash; do
+    [ -r "$_ns_file" ] && . "$_ns_file"
+done
+unset _ns_file
 
-# Add an "alert" alias for long running commands.  Use like so:
-#   sleep 10; alert
+# Load LS_COLORS after color library (supports user-selected palette override)
+if [ -f "$HOME/.active_lscolors" ]; then
+    . "$HOME/.active_lscolors"
+elif [ -r "$NANOSECOND_DIR/LSCOLORS" ]; then
+    . "$NANOSECOND_DIR/LSCOLORS"
+fi
+
+# Load active PS1 theme (safely guarding against legacy $(reset) calls)
+if type -t _ps1_load_active &>/dev/null; then
+    _ps1_load_active
+fi
+
+# Register lazy dynamic PROMPT_COMMAND hooks (stardate, git, exit badge, timer)
+if type -t _ns_init_prompt_hooks &>/dev/null; then
+    _ns_init_prompt_hooks
+fi
+
+# Desktop notification helper for long-running commands: sleep 10; alert
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
 
-#########################
-# The Terminal Greeting #
-#########################
-
-welcome
-
+# Load user-specific aliases if present
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
+fi
+
+# Terminal Greeting (skip when NANOSECOND_QUIET=1, e.g., automated checks)
+if [ "${NANOSECOND_QUIET:-0}" != "1" ] && type -t welcome &>/dev/null; then
+    welcome
 fi
