@@ -1,7 +1,3 @@
-> **PREVIEW REPOSITORY (`nanosecond` v2 Staging)**
-> This is a temporary sandbox repo to preview and test the v2 refactors, bug fixes, and 12 new commands before merging into `exarobibliologist/nanosecond`.
-> **Start here:** Read [`PREVIEW_GUIDE.md`](PREVIEW_GUIDE.md) for zero-risk sandbox testing (`bash --rcfile ...` or `installbash.bash --no-apt`) and a guided tour of everything new!
-
 # THIS IS INTENDED TO BE ***ONLY*** FOR DEBIAN!!
 
 # To run these scripts AS-IS you must have:
@@ -90,7 +86,20 @@ Then type:
 
 `installstuff`
 
-and follow the menu prompts to install other programs your system can use.
+and follow the menu prompts to install other programs your system can use (or run `installstuff --profile laptop` / `workstation` / `server` / `minimal` for one-shot profile installs).
+
+### Installer Options
+* `bash installbash.bash` — Standard full setup (links `~/.bashrc`, sets up `~/.nanorc`, configures HTTPS hybrid Debian sources + `stable-backports` + `sourcestopper` pinning + fast APT cache hook)
+* `bash installbash.bash --deb822` — Same as above, using modern Debian 12/13+ DEB822 `/etc/apt/sources.list.d/debian-nanosecond.sources`
+* `bash installbash.bash --no-apt` — Shell toolkit & nano setup only (leaves `/etc/apt/` untouched)
+* `bash installbash.bash --dry-run` — Preview every action without changing anything
+
+### Built-In Command Highlights
+Run `ns-help` anytime for a full color-grouped cheatsheet, or `nanodoctor` to check dependencies, APT pinning, and PS1 theme health.
+
+* **Hybrid Debian:** `apt-branch <pkg>` (cross-suite comparison, FrankenDebian blast-radius check & scoped pins), `apt-audit` (system health & reboot check), `apt-snapshot` (pre-upgrade version snapshots & diffs), `rebash`, `installstuff`, `debinstall`, `unlockdpkg`
+* **Terminal Aesthetics:** `ps1` (`select`, `create`, `edit`, `random`, `preview`, `lint`) with lazy dynamic `PROMPT_COMMAND` tokens (`CURRENT_STARDATE`, git branch, exit badge, command timer), `lscolors_studio` + paired palettes, `swatch`, `colorconv`
+* **Disk, Rescue & Tools:** `makeusb` (exFAT/FAT32/EXT4/NTFS, GPT/MBR, ISO SHA256 verify, `.img.zst` backup), `unlockdrive`, `drivehealth`, `spacehog`, `forcefsck`, `grimoire`, `portkill`, `quickbak`, `nanosync`, `nanodeploy`
 
 # Screenshots
 
