@@ -98,6 +98,12 @@ else
     fi
 fi
 
+# 2.5 Initialize default PS1 theme on fresh installs (only if none is active yet)
+if [[ ! -e "$HOME/.active_ps1" && -f "$SCRIPT_DIR/ps1_themes/_default.ps1" ]]; then
+    echo "Setting initial PS1 theme -> ps1_themes/_default.ps1 (change anytime with 'ps1 select')..."
+    run_cmd ln -sf "$SCRIPT_DIR/ps1_themes/_default.ps1" "$HOME/.active_ps1"
+fi
+
 # 3. Hybrid Debian APT configuration (optional so users can test safely with --no-apt)
 if [[ "$DO_APT" == true ]]; then
     if [[ -r /etc/os-release ]] && ! grep -qiE '^ID=debian' /etc/os-release; then
@@ -108,6 +114,14 @@ if [[ "$DO_APT" == true ]]; then
 
     echo ""
     echo "Configuring hybrid Debian APT sources and pinning..."
+
+    # Ensure ca-certificates exists BEFORE switching sources to https:// (important on minimal netinst!)
+    if [[ ! -f /etc/ssl/certs/ca-certificates.crt ]]; then
+        echo "Installing ca-certificates so HTTPS Debian mirrors work cleanly..."
+        run_cmd sudo apt update
+        run_cmd sudo apt install -y ca-certificates
+    fi
+
     if [[ -f /etc/apt/sources.list ]]; then
         echo "Backing up /etc/apt/sources.list -> /etc/apt/sources.list.bkup.$TIMESTAMP"
         run_cmd sudo cp /etc/apt/sources.list "/etc/apt/sources.list.bkup.$TIMESTAMP"
@@ -120,9 +134,17 @@ if [[ "$DO_APT" == true ]]; then
             echo "Disabling legacy /etc/apt/sources.list -> /etc/apt/sources.list.disabled.$TIMESTAMP"
             run_cmd sudo mv /etc/apt/sources.list "/etc/apt/sources.list.disabled.$TIMESTAMP"
         fi
+        if [[ -f /etc/apt/sources.list.d/debian.sources ]]; then
+            echo "Disabling pre-existing /etc/apt/sources.list.d/debian.sources -> .disabled.$TIMESTAMP"
+            run_cmd sudo mv /etc/apt/sources.list.d/debian.sources "/etc/apt/sources.list.d/debian.sources.disabled.$TIMESTAMP"
+        fi
     else
         echo "Installing /etc/apt/sources.list..."
         run_cmd sudo cp "$SCRIPT_DIR/sources/sources.list" /etc/apt/sources.list
+        if [[ -f /etc/apt/sources.list.d/debian.sources ]]; then
+            echo "Disabling pre-existing /etc/apt/sources.list.d/debian.sources to avoid duplicate target warnings..."
+            run_cmd sudo mv /etc/apt/sources.list.d/debian.sources "/etc/apt/sources.list.d/debian.sources.disabled.$TIMESTAMP"
+        fi
     fi
 
     echo "Installing /etc/apt/preferences.d/sourcestopper..."
