@@ -27,11 +27,12 @@ apt-audit() {
         echo -e "$(color 46)Reboot Status : Up to date (no kernel mismatch or reboot flag)$(creset)"
     fi
 
-    # 2. Installed packages breakdown
+    # 2. Installed packages breakdown (avoid redundant apt-mark cache reloads)
     local total_pkgs manual_pkgs auto_pkgs
     total_pkgs=$(dpkg-query -W -f='${Status}\n' 2>/dev/null | grep -c '^install ok installed$' || echo 0)
     manual_pkgs=$(apt-mark showmanual 2>/dev/null | wc -l || echo 0)
-    auto_pkgs=$(apt-mark showauto 2>/dev/null | wc -l || echo 0)
+    auto_pkgs=$(( total_pkgs - manual_pkgs ))
+    (( auto_pkgs < 0 )) && auto_pkgs=0
     echo -e "\n$(bold 51)--- Package Inventory ---$(creset)"
     printf "  Total installed : %s  (Manual: %s | Auto: %s)\n" "$total_pkgs" "$manual_pkgs" "$auto_pkgs"
 
@@ -66,10 +67,10 @@ apt-audit() {
         ' | sort
     fi
 
-    # 4. Held packages
-    echo -e "\n$(bold 51)--- Held Packages (apt-mark showhold) ---$(creset)"
+    # 4. Held packages (fast dpkg-query lookup instead of reloading apt cache)
+    echo -e "\n$(bold 51)--- Held Packages ---$(creset)"
     local holds
-    holds=$(apt-mark showhold 2>/dev/null)
+    holds=$(dpkg-query -W -f='${Status}\t${Package}\n' 2>/dev/null | awk -F'\t' '$1 ~ /^hold / {print $2}')
     if [[ -n "$holds" ]]; then
         echo -e "$(color 3)$holds$(creset)"
     else

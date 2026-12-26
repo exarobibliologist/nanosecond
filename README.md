@@ -1,3 +1,7 @@
+> **PREVIEW REPOSITORY (`nanosecond` v2 Staging)**
+> This is a temporary sandbox repo to preview and test the v2 refactors, bug fixes, and 12 new commands before merging into `exarobibliologist/nanosecond`.
+> **Start here:** Read [`PREVIEW_GUIDE.md`](PREVIEW_GUIDE.md) for zero-risk sandbox testing (`bash --rcfile ...` or `installbash.bash --no-apt`) and a guided tour of everything new!
+
 # THIS IS INTENDED TO BE ***ONLY*** FOR DEBIAN!!
 
 # To run these scripts AS-IS you must have:

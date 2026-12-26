@@ -42,6 +42,7 @@ InstallPackageIfNotExist() {
     done < <(dpkg-query -W -f='${Status}\t${Package}\t${Package}:${Architecture}\n' 2>/dev/null \
              | awk -F'\t' '$1 == "install ok installed" { print $2; print $3 }')
 
+    local -a candidates=()
     local -a to_install=()
     local -a already_installed=()
     local -a unavailable=()
@@ -49,12 +50,32 @@ InstallPackageIfNotExist() {
     for p in "${requested[@]}"; do
         if [[ -n "${installed_map[$p]:-}" ]]; then
             already_installed+=("$p")
-        elif apt-cache show "$p" &>/dev/null; then
-            to_install+=("$p")
         else
-            unavailable+=("$p")
+            candidates+=("$p")
         fi
     done
+
+    if (( ${#candidates[@]} > 0 )); then
+        local -A avail_map=()
+        local cur_pkg="" line
+        while IFS= read -r line; do
+            if [[ "$line" =~ ^([^[:space:]:]+(:[a-z0-9]+)?):$ ]]; then
+                cur_pkg="${BASH_REMATCH[1]}"
+            elif [[ -n "$cur_pkg" && "$line" =~ Candidate:[[:space:]]*(.+)$ ]]; then
+                local cand="${BASH_REMATCH[1]}"
+                [[ "$cand" != "(none)" && -n "$cand" ]] && avail_map["$cur_pkg"]=1
+                cur_pkg=""
+            fi
+        done < <(LANG=C apt-cache policy "${candidates[@]}" 2>/dev/null)
+
+        for p in "${candidates[@]}"; do
+            if [[ -n "${avail_map[$p]:-}" ]]; then
+                to_install+=("$p")
+            else
+                unavailable+=("$p")
+            fi
+        done
+    fi
 
     if (( ${#already_installed[@]} > 0 )); then
         echo -e "$(color 8)Already installed (${#already_installed[@]}): ${already_installed[*]}$(creset)"

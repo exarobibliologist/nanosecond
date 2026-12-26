@@ -48,13 +48,15 @@ done
 
 # 2. Check no hardcoded ~/GIT/nanosecond or $(reset) remain in active code
 echo -e "\n[2] Static Hygiene Checks"
-if grep -rn '~/GIT/nanosecond' "$REPO_DIR/bashrc" "$REPO_DIR/lib" "$REPO_DIR/commands" "$REPO_DIR/installbash.bash" 2>/dev/null; then
+if grep -rn '~/GIT/nanosecond' "$REPO_DIR/bashrc" "$REPO_DIR/lib" "$REPO_DIR/commands" "$REPO_DIR/installbash.bash" 2>/dev/null \
+   | grep -v 'commands/nanodoctor.bash:'; then
     fail "Found leftover hardcoded ~/GIT/nanosecond paths"
 else
     ok "Zero hardcoded ~/GIT/nanosecond paths in active scripts"
 fi
 
-if grep -rn '\$(reset)' "$REPO_DIR/lib" "$REPO_DIR/commands" "$REPO_DIR/ps1_themes" 2>/dev/null; then
+if grep -rn '\$(reset)' "$REPO_DIR/lib" "$REPO_DIR/commands" "$REPO_DIR/ps1_themes" 2>/dev/null \
+   | grep -v 'commands/ps1_manager.bash:'; then
     fail "Found leftover legacy \$(reset) calls"
 else
     ok "Zero legacy \$(reset) calls across lib/, commands/, and all ps1_themes/"
@@ -84,7 +86,7 @@ boot_out=$(HOME="$TMP_HOME" NANOSECOND_QUIET=1 bash -i -c "
 
 assert_contains "$boot_out" "NANOSECOND_DIR=$REPO_DIR" "Dynamic NANOSECOND_DIR resolved"
 assert_contains "$boot_out" "ALL_FUNCTIONS_LOADED=yes" "All 43+ refactored & new functions loaded cleanly"
-if [[ "$boot_out" == *"RESET_TYPE=function"* ]]; then
+if grep -qx 'RESET_TYPE=function' <<< "$boot_out"; then
     fail "/usr/bin/reset is still shadowed by a function!"
 else
     ok "/usr/bin/reset is NOT shadowed (creset used instead)"

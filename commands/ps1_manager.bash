@@ -114,23 +114,49 @@ print("UNBRACKETED" if "$(" in s else "")
 ps1_lint() {
     local -a themes=()
     _ps1_collect_themes themes
-    local f bad=0 msg
 
     echo -e "$(bold 51)=== PS1 Theme Linter (${#themes[@]} themes) ===$(creset)"
-    for f in "${themes[@]}"; do
-        if ! msg=$(_ps1_lint_file "$f"); then
-            echo -e "  $(color 196)FAIL$(creset) $msg"
-            ((bad++))
-        fi
-    done
-
-    if (( bad == 0 )); then
-        echo -e "$(color 46)All ${#themes[@]} themes passed!$(creset)"
+    if (( ${#themes[@]} == 0 )); then
+        echo -e "$(color 3)No themes found.$(creset)"
         return 0
-    else
-        echo -e "\n$(color 196)$bad theme(s) have issues.$(creset)"
-        return 1
     fi
+
+    python3 - "${themes[@]}" <<'PY'
+import os, re, sys
+
+bad = 0
+for path in sys.argv[1:]:
+    with open(path, encoding="utf-8", errors="replace") as f:
+        text = f.read()
+    issues = []
+    if "$(reset)" in text:
+        issues.append("uses legacy $(reset) instead of $(creset)")
+    ps1_line = ""
+    for line in text.splitlines():
+        if re.match(r"^\s*(export\s+)?PS1=", line):
+            ps1_line = line
+            break
+    if not ps1_line:
+        issues.append("missing PS1= assignment")
+    else:
+        opens = ps1_line.count(r"\[")
+        closes = ps1_line.count(r"\]")
+        if opens != closes:
+            issues.append(f"unbalanced escapes: \\[ ({opens}) != \\] ({closes})")
+        stripped = re.sub(r"\\\[\\?\$\([^)]+\)\\\]", "", ps1_line)
+        if "$(" in stripped:
+            issues.append("contains $(...) command substitution outside \\[...\\]")
+    if issues:
+        print(f"  \033[38;5;196mFAIL\033[0m {os.path.basename(path)}: {'; '.join(issues)}")
+        bad += 1
+
+if bad == 0:
+    print(f"\033[38;5;46mAll {len(sys.argv) - 1} themes passed!\033[0m")
+    sys.exit(0)
+else:
+    print(f"\n\033[38;5;196m{bad} theme(s) have issues.\033[0m")
+    sys.exit(1)
+PY
 }
 
 ps1_random() {
